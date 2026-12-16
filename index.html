@@ -1,1277 +1,345 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bruno Smith | IT Operations Professional | AI/ML Graduate Certificate</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #05050f;
-      --surface: #0d0d1f;
-      --card: #111128;
-      --border: rgba(120, 80, 255, 0.2);
-      --purple: #7c3aed;
-      --violet: #a855f7;
-      --cyan: #06b6d4;
-      --pink: #ec4899;
-      --white: #f0f0ff;
-      --muted: #8b8ba7;
-      --grad: linear-gradient(135deg, #7c3aed, #06b6d4);
-      --grad2: linear-gradient(135deg, #ec4899, #a855f7);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* ── SCROLLBAR ── */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 3px; }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.2rem 4rem;
-      background: rgba(5, 5, 15, 0.7);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-      background: var(--grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      transition: color 0.3s;
-    }
-
-    .nav-links a:hover { color: var(--white); }
-
-    .nav-cta {
-      background: var(--grad);
-      color: #fff !important;
-      padding: 0.5rem 1.4rem;
-      border-radius: 50px;
-      font-weight: 600 !important;
-      transition: opacity 0.3s, transform 0.2s !important;
-    }
-
-    .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
-
-    /* ── HERO ── */
-    #hero {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    #particles-canvas {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      max-width: 900px;
-      padding: 0 2rem;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(124, 58, 237, 0.15);
-      border: 1px solid rgba(124, 58, 237, 0.4);
-      padding: 0.4rem 1.2rem;
-      border-radius: 50px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--violet);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 2rem;
-      animation: fadeDown 0.8s ease both;
-    }
-
-    .hero-badge::before {
-      content: '';
-      width: 6px; height: 6px;
-      background: var(--violet);
-      border-radius: 50%;
-      animation: pulse 2s infinite;
-    }
-
-    .hero-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(3rem, 8vw, 6.5rem);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.2rem;
-      animation: fadeUp 0.8s 0.2s ease both;
-    }
-
-    .hero-name .highlight {
-      background: var(--grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-tagline {
-      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-      color: var(--muted);
-      margin-bottom: 1rem;
-      animation: fadeUp 0.8s 0.35s ease both;
-      min-height: 2rem;
-    }
-
-    #typed-text {
-      color: var(--cyan);
-      font-weight: 600;
-    }
-
-    #cursor {
-      display: inline-block;
-      width: 3px;
-      height: 1.2em;
-      background: var(--cyan);
-      margin-left: 2px;
-      vertical-align: middle;
-      animation: blink 1s step-end infinite;
-    }
-
-    .hero-sub {
-      font-size: 1rem;
-      color: var(--muted);
-      max-width: 560px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.7;
-      animation: fadeUp 0.8s 0.5s ease both;
-    }
-
-    .hero-btns {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      animation: fadeUp 0.8s 0.65s ease both;
-    }
-
-    .btn-primary {
-      background: var(--grad);
-      color: #fff;
-      padding: 0.9rem 2.2rem;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: transform 0.2s, box-shadow 0.3s;
-      box-shadow: 0 0 30px rgba(124, 58, 237, 0.4);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 0 50px rgba(124, 58, 237, 0.7);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--white);
-      padding: 0.9rem 2.2rem;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border: 1px solid var(--border);
-      transition: border-color 0.3s, background 0.3s, transform 0.2s;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--purple);
-      background: rgba(124, 58, 237, 0.1);
-      transform: translateY(-3px);
-    }
-
-    .hero-scroll {
-      position: absolute;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-      color: var(--muted);
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      animation: fadeUp 1s 1s ease both;
-    }
-
-    .scroll-line {
-      width: 1px;
-      height: 40px;
-      background: linear-gradient(to bottom, var(--purple), transparent);
-      animation: scrollLine 2s ease infinite;
-    }
-
-    /* ── SECTION BASE ── */
-    section {
-      padding: 7rem 4rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--violet);
-      margin-bottom: 1rem;
-    }
-
-    .section-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.5rem;
-    }
-
-    .section-title .grad {
-      background: var(--grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* ── ABOUT ── */
-    #about { padding-top: 0; }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: center;
-    }
-
-    .about-avatar {
-      position: relative;
-    }
-
-    .avatar-box {
-      width: 100%;
-      aspect-ratio: 1;
-      max-width: 400px;
-      border-radius: 24px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 8rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .avatar-box::before {
-      content: '';
-      position: absolute;
-      inset: -50%;
-      background: conic-gradient(from 0deg, transparent 0deg, var(--purple) 60deg, transparent 120deg);
-      animation: spin 6s linear infinite;
-      opacity: 0.15;
-    }
-
-    .avatar-glow {
-      position: absolute;
-      inset: -2px;
-      border-radius: 26px;
-      background: var(--grad);
-      z-index: -1;
-      opacity: 0.5;
-      filter: blur(20px);
-    }
-
-    .about-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.2rem;
-      text-align: center;
-      transition: border-color 0.3s, transform 0.3s;
-    }
-
-    .stat-card:hover {
-      border-color: var(--purple);
-      transform: translateY(-4px);
-    }
-
-    .stat-number {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
-      font-weight: 700;
-      background: var(--grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
-
-    .about-text p {
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 1.2rem;
-      font-size: 1rem;
-    }
-
-    .about-text p strong { color: var(--white); }
-
-    /* ── SKILLS ── */
-    #skills { background: var(--surface); padding: 7rem 4rem; max-width: 100%; }
-    #skills .inner { max-width: 1200px; margin: 0 auto; }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .skill-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2rem;
-      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
-      cursor: default;
-    }
-
-    .skill-card:hover {
-      border-color: var(--purple);
-      transform: translateY(-6px);
-      box-shadow: 0 20px 60px rgba(124, 58, 237, 0.2);
-    }
-
-    .skill-icon {
-      font-size: 2.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .skill-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 0.8rem;
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .tag {
-      background: rgba(124, 58, 237, 0.12);
-      border: 1px solid rgba(124, 58, 237, 0.25);
-      color: var(--violet);
-      padding: 0.25rem 0.7rem;
-      border-radius: 50px;
-      font-size: 0.72rem;
-      font-weight: 500;
-    }
-
-    /* ── PROJECTS ── */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2rem;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
-    }
-
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--grad);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .project-card:hover {
-      border-color: var(--purple);
-      transform: translateY(-6px);
-      box-shadow: 0 20px 60px rgba(124, 58, 237, 0.2);
-    }
-
-    .project-card:hover::before { opacity: 1; }
-
-    .project-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 3rem;
-      font-weight: 700;
-      background: var(--grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      opacity: 0.3;
-      line-height: 1;
-      margin-bottom: 1rem;
-    }
-
-    .project-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 0.8rem;
-    }
-
-    .project-card p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.7;
-      margin-bottom: 1.5rem;
-    }
-
-    /* ── SERVICES ── */
-    #services { background: var(--surface); padding: 7rem 4rem; max-width: 100%; }
-    #services .inner { max-width: 1200px; margin: 0 auto; }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .service-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2.5rem;
-      position: relative;
-      overflow: hidden;
-      transition: all 0.3s;
-    }
-
-    .service-card.featured {
-      border-color: var(--purple);
-      background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(6,182,212,0.05));
-    }
-
-    .service-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 60px rgba(124, 58, 237, 0.25);
-      border-color: var(--violet);
-    }
-
-    .service-emoji { font-size: 2.5rem; margin-bottom: 1.2rem; }
-
-    .service-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 0.8rem;
-    }
-
-    .service-card p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.7;
-      margin-bottom: 1.5rem;
-    }
-
-    .service-price {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.8rem;
-      font-weight: 700;
-      background: var(--grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .service-price span {
-      font-size: 0.9rem;
-      font-weight: 400;
-      color: var(--muted);
-      -webkit-text-fill-color: var(--muted);
-    }
-
-    .service-list {
-      list-style: none;
-      margin-top: 1.2rem;
-    }
-
-    .service-list li {
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding: 0.4rem 0;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .service-list li::before {
-      content: '✓';
-      color: var(--cyan);
-      font-weight: 700;
-    }
-
-    /* ── CONTACT ── */
-    .contact-wrapper {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: start;
-      margin-top: 3rem;
-    }
-
-    .contact-info h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-
-    .contact-info p {
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 2rem;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .contact-link {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      padding: 1rem 1.2rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      transition: all 0.3s;
-    }
-
-    .contact-link:hover {
-      border-color: var(--purple);
-      color: var(--white);
-      transform: translateX(6px);
-    }
-
-    .contact-link-icon {
-      font-size: 1.3rem;
-      width: 2rem;
-      text-align: center;
-    }
-
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-
-    .form-group label {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-    }
-
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.9rem 1.1rem;
-      color: var(--white);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color 0.3s;
-      resize: none;
-    }
-
-    .form-group select option { background: var(--card); }
-
-    .form-group input:focus,
-    .form-group textarea:focus,
-    .form-group select:focus {
-      border-color: var(--purple);
-    }
-
-    .form-group textarea { height: 120px; }
-
-    .btn-submit {
-      background: var(--grad);
-      color: #fff;
-      border: none;
-      padding: 1rem 2rem;
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.3s;
-      font-family: 'Inter', sans-serif;
-      box-shadow: 0 0 30px rgba(124, 58, 237, 0.4);
-    }
-
-    .btn-submit:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 0 50px rgba(124, 58, 237, 0.7);
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2.5rem 4rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      max-width: 100%;
-    }
-
-    .footer-logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 1.2rem;
-      background: var(--grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    footer p { color: var(--muted); font-size: 0.85rem; }
-
-    .footer-socials { display: flex; gap: 1rem; }
-
-    .social-btn {
-      width: 40px; height: 40px;
-      border-radius: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      font-size: 1rem;
-      transition: all 0.3s;
-    }
-
-    .social-btn:hover {
-      border-color: var(--purple);
-      background: rgba(124, 58, 237, 0.15);
-      transform: translateY(-3px);
-    }
-
-    /* ── REVEAL ANIMATION ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ── KEYFRAMES ── */
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.5); opacity: 0.5; }
-    }
-
-    @keyframes scrollLine {
-      0% { transform: scaleY(0); transform-origin: top; }
-      50% { transform: scaleY(1); transform-origin: top; }
-      51% { transform: scaleY(1); transform-origin: bottom; }
-      100% { transform: scaleY(0); transform-origin: bottom; }
-    }
-
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      nav { padding: 1rem 1.5rem; }
-      .nav-links { display: none; }
-      section { padding: 5rem 1.5rem; }
-      #skills, #services { padding: 5rem 1.5rem; }
-      .about-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 3rem; }
-      footer { flex-direction: column; gap: 1.5rem; text-align: center; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruno Smith | IT operations and AI automation</title>
+<meta name="description" content="Bruno Smith: IT operations professional with 8 years in banking and MSP support, building AI automation for Microsoft 365 and service desk work. Open to roles in Canada and India.">
+<meta property="og:title" content="Bruno Smith | IT operations and AI automation">
+<meta property="og:description" content="8 years in banking and MSP IT. Microsoft 365, Entra ID, PowerShell, Python. Open to roles in Canada and India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffe3dc,#1c1512);--paper:light-dark(#fff5f1,#261c18);--ink:light-dark(#1a1817,#f4ebe6);--soft:light-dark(#5a4f4b,#c9b9b1);
+--line:light-dark(#efc4b8,#4a3830);--teal:light-dark(#0d7680,#5fb8c0);--tealbg:light-dark(#0d7680,#123f43);--claret:light-dark(#990f3d,#ef6b92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--claret);outline-offset:3px}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+h3{font-size:19px;line-height:1.25}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(48px,7vw,88px) 0}
+.lead{font-size:18px;color:var(--soft);max-width:62ch;margin-bottom:28px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:62px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-weight:500;font-size:15px}
+.links a{text-decoration:none;padding:10px 0}
+.links a:hover{color:var(--claret)}
+@media(max-width:640px){.links{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;font-size:15.5px;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--claret);border-color:var(--claret);color:#fff}
+.btn.main:hover{filter:brightness(1.1)}
+.btn:not(.main):hover{background:var(--ink);color:var(--bg)}
+nav .btn{min-height:40px;padding:0 14px;font-size:14.5px}
+
+/* hero */
+.hero{padding-top:clamp(36px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.name{font-size:17px;font-weight:600;color:var(--teal);margin-bottom:14px}
+.hero h1{font-size:clamp(34px,5.2vw,52px);margin-bottom:20px}
+.hero .lead{color:var(--ink)}
+.facts{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:6px;color:var(--soft);font-size:15.5px}
+.facts b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+
+/* hero picture: onboarding plan mock */
+.mock{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 18px 40px -24px rgba(80,20,20,.35)}
+.mock .req{background:var(--bg);border-radius:8px;padding:14px 16px;font-size:14.5px;margin-bottom:16px}
+.mock .req small{display:block;color:var(--soft);font-size:13px;margin-bottom:4px}
+.mock h3{font-size:16px;margin-bottom:10px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:var(--teal);margin-top:1px}
+.step.wait .dot{background:var(--claret)}
+.step span small{display:block;color:var(--soft);font-size:13px}
+.cap{font-size:13px;color:var(--soft);margin:12px 0 0}
+
+/* numbers */
+.nums{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0}
+.nums .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:640px){.nums .wrap{grid-template-columns:minmax(0,1fr)}}
+.num b{display:block;font-size:clamp(34px,4.5vw,46px);font-weight:800;line-height:1;color:var(--claret)}
+.num span{color:var(--soft);font-size:15px}
+
+/* work */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:640px){.grid,.grid.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--bg);color:var(--teal);border:1px solid var(--line)}
+.card p{color:var(--soft);font-size:15.5px;margin:0}
+.card .res{color:var(--ink);font-weight:500}
+.stack{font-size:13.5px;color:var(--soft)}
+.card .go{margin-top:auto;display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:15px;padding-top:6px}
+.go a{color:var(--claret);text-underline-offset:3px;padding:6px 0}
+
+/* building band */
+.band{background:var(--tealbg);color:#fff}
+.band .lead{color:#d8eeef}
+.band .card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+.band .card p{color:#e3f2f3}
+.band .card .res{color:#fff}
+.band .tag{background:#fff;color:#0d7680;border:0}
+.band .stack{color:#cfe8ea}
+
+/* experience */
+.jobs{display:grid;gap:0}
+.job{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;padding:26px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr);gap:6px}}
+.when{color:var(--soft);font-size:15px}
+.when b{display:block;color:var(--ink);font-size:16px}
+.job ul{margin:8px 0 0;padding-left:20px;color:var(--soft)}
+.job li{margin-bottom:6px}
+.job li::marker{color:var(--claret)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:980px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.skills{grid-template-columns:minmax(0,1fr)}}
+.skills div{border-top:4px solid var(--teal);padding-top:14px}
+.skills h3{font-size:17px;margin-bottom:8px}
+.skills p{color:var(--soft);font-size:15px}
+
+/* more projects */
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+@media(max-width:760px){.more{grid-template-columns:minmax(0,1fr)}}
+.more div{padding:16px 0;border-top:1px solid var(--line)}
+.more b{display:block}
+.more span{color:var(--soft);font-size:15px}
+.more a{color:var(--claret);font-weight:600;font-size:14.5px}
+
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:56px}
+@media(max-width:760px){.edu{grid-template-columns:minmax(0,1fr);gap:28px}}
+.edu ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.edu li span{display:block;color:var(--soft);font-size:15px}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.contact .lead{color:var(--bg);opacity:.85}
+.contact .btn{border-color:var(--bg)}
+.contact .btn:not(.main):hover{background:var(--bg);color:var(--ink)}
+.reach{list-style:none;padding:0;margin:0;display:grid;gap:14px;font-size:16px}
+.reach small{display:block;opacity:.7;font-size:13.5px}
+.reach a{text-underline-offset:3px;overflow-wrap:anywhere}
+.side{font-size:15px;opacity:.8;margin-top:22px}
+footer{background:var(--ink);color:var(--bg);border-top:1px solid rgba(255,255,255,.15);padding:22px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;opacity:.75}
+</style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <div class="nav-logo">Bruno Smith</div>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Bruno Smith</a>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn main" href="Bruno_Smith_Sagayam_Resume.pdf">Resume</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="name">Bruno Smith Sagayam</p>
+      <h1>IT operations pro who builds AI automation for Microsoft&nbsp;365 and service desk work</h1>
+      <p class="lead">8 years in banking and MSP IT support. At TD Bank Group I supported employees across Canada; at a multi-province MSP I owned onboarding, offboarding and support for 25 VIP client accounts, fully remote. Now I use Python, PowerShell and an AI and machine learning graduate certificate to automate that work.</p>
+      <ul class="facts">
+        <li><b>Looking for:</b> Microsoft 365 and Entra ID admin, IT operations, application support and AI automation roles</li>
+        <li><b>Where:</b> Canada and India, on site or remote. Based between London, Ontario and Bangalore</li>
+        <li><b>Work status:</b> Canadian Permanent Resident, no sponsorship needed. Eligible to work in India</li>
+      </ul>
+      <div class="cta">
+        <a class="btn main" href="Bruno_Smith_Sagayam_Resume.pdf">Download resume</a>
+        <a class="btn" href="https://github.com/brunosmith27">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/brunosmith27">LinkedIn</a>
+      </div>
+    </div>
+
+    <figure class="mock" aria-label="Illustration of an onboarding plan">
+      <div class="req"><small>New hire request, pasted from email</small>“Priya starts Monday in Finance. Same access as the rest of the team, and she needs a laptop.”</div>
+      <h3>Plan for Priya, ready for review</h3>
+      <div class="step"><i class="dot">✓</i><span>Create account in Entra ID<small>Start date and department checked</small></span></div>
+      <div class="step"><i class="dot">✓</i><span>Assign Microsoft 365 Business Standard<small>From the client's licence rules</small></span></div>
+      <div class="step"><i class="dot">✓</i><span>Add to Finance groups and Teams<small>From the role, not by copying another user</small></span></div>
+      <div class="step wait"><i class="dot">!</i><span>Finance shared mailbox and laptop<small>Waiting for the hiring manager's approval</small></span></div>
+      <figcaption class="cap">Illustration of the onboarding agent I'm building: AI reads the request, rules decide the access, people approve anything sensitive.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="nums">
+  <div class="wrap">
+    <div class="num"><b>8 years</b><span>in IT operations across banking and a managed service provider</span></div>
+    <div class="num"><b>25</b><span>VIP client accounts I owned solo after a company-wide downsizing</span></div>
+    <div class="num"><b>~250</b><span>government, healthcare and nonprofit clients supported at the MSP</span></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Featured work</h2>
+    <p class="lead">Work that runs today: a working Android app, and the machine learning work from my graduate certificate.</p>
+    <div class="grid two">
+      <article class="card">
+        <span class="tag">Working app</span>
+        <h3>NutriLens</h3>
+        <p>An Android app that estimates the nutrition in a meal from a photo. It works end to end; I'm adding features before the Play Store release. Published under my app brand, Remote Tech Guide.</p>
+        <p class="stack">Android · AI photo analysis</p>
+      </article>
+      <article class="card">
+        <span class="tag">Machine learning</span>
+        <h3>Security access risk prediction</h3>
+        <p>Predicts a user's access risk score from signals like failed logins, unusual access times and location changes. I compared a neural network with a Random Forest and weighed which one an auditor could explain.</p>
+        <p class="res">Neural network MAE 4.43 vs Random Forest 5.66</p>
+        <p class="stack">Python · TensorFlow/Keras · scikit-learn</p>
+        <div class="go"><a href="https://github.com/brunosmith27/security-access-risk-prediction">Code</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="building">
+  <div class="wrap">
+    <h2>Building now</h2>
+    <p class="lead">Three tools that automate the MSP work I did by hand. The agents' repos go public with a demo once they run end to end.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Live, adding automation</span>
+        <h3>FlowDesk</h3>
+        <p>Onboarding and offboarding checklists for MSPs and small businesses. New clients, new hires and leavers each get a trackable checklist with task owners and notes, instead of steps scattered across email and spreadsheets. It has no automation yet; it will become the front end for the onboarding agent.</p>
+        <p class="stack">Next.js · TypeScript · Tailwind CSS</p>
+        <div class="go"><a href="https://flowdesk-blond-eight.vercel.app">Try it</a><a href="https://github.com/brunosmith27/flowdesk">Code</a></div>
+      </article>
+      <article class="card">
+        <span class="tag">In progress</span>
+        <h3>Microsoft 365 onboarding and offboarding agent</h3>
+        <p>Turns a messy new-hire or leaver request into a checked provisioning plan: account, licence, groups, shared mailboxes. It asks one follow-up question when details are missing and holds anything costly or sensitive for the hiring manager's approval.</p>
+        <p class="res">The AI never grants access. Rules decide, it runs as a dry run by default, and every action goes to an audit log.</p>
+        <p class="stack">Python · Microsoft Graph · Exchange Online PowerShell · local LLM</p>
+      </article>
+      <article class="card">
+        <span class="tag">In progress</span>
+        <h3>IT help desk triage agent</h3>
+        <p>Answers common tier-1 questions, like password resets, from a library of how-to articles, and routes everything else by category and urgency, the way I triaged tickets at the MSP.</p>
+        <p class="res">I'll publish its triage accuracy on a labelled set of realistic MSP tickets with the code.</p>
+        <p class="stack">Python · retrieval-augmented generation (RAG) · LLM</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="jobs">
+      <div class="job">
+        <p class="when"><b>Infinity Network Solutions</b>Network Technician<br>Jul 2022 to Aug 2025<br>Managed service provider, fully remote</p>
+        <ul>
+          <li>First point of contact for about 250 government, healthcare and nonprofit clients across several provinces, resolving issues by phone on the first call.</li>
+          <li>Took over all user onboarding and offboarding within three months. After a company-wide downsizing, kept on as sole owner of onboarding, offboarding and support for the firm's 25 VIP client accounts.</li>
+          <li>Fixed Active Directory and Microsoft 365 sync issues during on-premises-to-cloud migrations; monitored endpoints with N-central and SentinelOne.</li>
+          <li>Troubleshot firewalls and VPNs (Cloudflare, SonicWall, OPNsense) and moved with the team from Autotask to ConnectWise Manage.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <p class="when"><b>TD Bank Group</b>IT Operations Analyst, Service Desk<br>Nov 2018 to Jul 2022<br>London, Ontario</p>
+        <ul>
+          <li>Supported employees across Canada, handling 40 to 80 calls a day within strict handling-time targets across many integrated third-party applications.</li>
+          <li>Volunteered for extended shifts through the Windows 7 to Windows 10 migration, including Citrix and remote desktop setup.</li>
+          <li>Proposed documentation and procedure updates through a formal review process in a regulated bank.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <p class="when"><b>STS InfoTech, contracted to Cisco</b>IT Support, Salesforce Technical Team<br>2013 to 2014<br>Bangalore</p>
+        <ul>
+          <li>Supported Salesforce and softphone tools for Cisco's global account manager team after a three-month training programme run by Cisco and Salesforce trainers.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="padding-top:0">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lead">What I use day to day, grouped the way job posts ask for it.</p>
+    <div class="skills">
+      <div><h3>Microsoft 365 and identity</h3><p>Microsoft 365 administration, Entra ID (Azure AD), on-premises AD to cloud sync, mailbox and OneDrive backup, Google Workspace</p></div>
+      <div><h3>Automation</h3><p>Python (pandas, scikit-learn), PowerShell, Bash, Git and GitHub</p></div>
+      <div><h3>AI and machine learning</h3><p>RAG and LLM agents, model training and evaluation, TensorFlow/Keras, XGBoost, AWS SageMaker</p></div>
+      <div><h3>IT operations and networking</h3><p>Service desk triage, onboarding and offboarding, Autotask, ConnectWise Manage, N-central, IT Glue, SentinelOne, firewalls, VPN, DNS</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="more" style="padding-top:0">
+  <div class="wrap">
+    <h2>More projects</h2>
+    <div class="more">
+      <div><b>Bank deposit prediction on AWS SageMaker</b><span>XGBoost with Bayesian tuning, deployed to a live endpoint; 73% accuracy on 11,162 bank records.</span><br><a href="https://github.com/brunosmith27/bank-deposit-prediction-sagemaker">Code</a></div>
+      <div><b>News article classification</b><span>TF-IDF with Logistic Regression against a Keras neural network on 120,000+ articles.</span><br><a href="https://github.com/brunosmith27/news-article-classification">Code</a></div>
+      <div><b>AgenticFlow</b><span>A fully local multi-agent platform (Ollama, LangGraph, ChromaDB) I built to learn agent patterns.</span><br><a href="https://github.com/brunosmith27/AgenticFlow">Code</a></div>
+      <div><b>DeepQuad capstone</b><span>Four-person team building obstacle avoidance for a simulated vehicle in ROS2 and Gazebo; I built the avoidance and teleop nodes and wrote the final report.</span></div>
+    </div>
+
+    <div class="edu">
+      <div>
+        <h2>Education</h2>
+        <ul>
+          <li><b>Ontario Graduate Certificate, AI with Machine Learning</b><span>Humber Polytechnic, Toronto · 2026</span></li>
+          <li><b>Post-Graduate Diploma, Software Testing</b><span>Fanshawe College, London, Ontario · 2016 to 2017</span></li>
+          <li><b>Bachelor of Computer Applications</b><span>St. Joseph's College, Bangalore · 2010 to 2013</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Certifications</h2>
+        <ul>
+          <li><b>Microsoft Certified: Azure AI Fundamentals (AI-900)</b><span>Microsoft · 2025</span></li>
+          <li><b>Google Cybersecurity Certificate</b><span>Google, on Coursera</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk</h2>
+      <p class="lead">Hiring for Microsoft 365, IT operations or AI automation in Canada or India? Email me, or connect on LinkedIn.</p>
+      <div class="cta">
+        <a class="btn main" href="mailto:brunosmith2799@gmail.com">Email me</a>
+        <a class="btn" href="Bruno_Smith_Sagayam_Resume.pdf">Resume</a>
+      </div>
+      <p class="side">Also open to short contract work for small teams: Microsoft 365 setup, onboarding automation and IT security reviews.</p>
+    </div>
+    <ul class="reach">
+      <li><small>Email</small><a href="mailto:brunosmith2799@gmail.com">brunosmith2799@gmail.com</a></li>
+      <li><small>LinkedIn</small><a href="https://linkedin.com/in/brunosmith27">linkedin.com/in/brunosmith27</a></li>
+      <li><small>GitHub</small><a href="https://github.com/brunosmith27">github.com/brunosmith27</a></li>
     </ul>
-  </nav>
-
-  <!-- HERO -->
-  <section id="hero">
-    <canvas id="particles-canvas"></canvas>
-    <div class="hero-content">
-      <div class="hero-badge">Available for Work & Consulting</div>
-      <h1 class="hero-name">
-        Bruno<br/><span class="highlight">Smith</span>
-      </h1>
-      <p class="hero-tagline">
-        <span id="typed-text"></span><span id="cursor"></span>
-      </p>
-      <p class="hero-sub">
-        10+ years of enterprise IT operations experience — enterprise banking, multi-province MSP support — now paired with a completed AI/ML graduate certificate. I keep critical infrastructure running, and I'm building toward AI-enabled IT operations.
-      </p>
-      <p style="color:var(--cyan);font-size:0.95rem;font-weight:500;margin-bottom:1.5rem;animation:fadeUp 0.8s 0.7s ease both;opacity:0;">
-        Currently open to full-time remote roles (Canada or India) in IT operations and AI-enabled support.
-      </p>
-      <div class="hero-btns">
-        <a href="#services" class="btn-primary">Work With Me</a>
-        <a href="#projects" class="btn-secondary">View My Work</a>
-        <a href="Bruno_Smith_Resume.pdf" download class="btn-secondary">Download Resume</a>
-      </div>
-    </div>
-    <div class="hero-scroll">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="about-grid">
-      <div class="about-avatar reveal">
-        <div class="avatar-glow"></div>
-        <div class="avatar-box">🤖</div>
-        <div class="about-stats">
-          <div class="stat-card">
-            <div class="stat-number">10+</div>
-            <div class="stat-label">Years Enterprise IT Experience</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number">3</div>
-            <div class="stat-label">Years Fully Remote MSP Support</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number">~25</div>
-            <div class="stat-label">VIP Client Accounts Managed Solo</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number">2</div>
-            <div class="stat-label">Azure AI-900 & Google Cybersecurity Certified</div>
-          </div>
-        </div>
-      </div>
-      <div class="about-text reveal">
-        <div class="section-label">About Me</div>
-        <h2 class="section-title">Where <span class="grad">Enterprise IT</span> meets Artificial Intelligence</h2>
-        <p>
-          I'm an <strong>IT Operations and technical support professional</strong>, based between London, Ontario, Canada and Bangalore, India. With over a decade of hands-on experience across <strong>enterprise banking and multi-province MSP environments</strong>, I've supported thousands of users, migrations, and client environments — including a proven track record working fully remote.
-        </p>
-        <p>
-          I recently completed my <strong>AI & Machine Learning Graduate Certificate</strong> at Humber Polytechnic, adding practical exposure to Python, TensorFlow/Keras, AWS SageMaker, and applied AI development on top of a strong operations foundation.
-        </p>
-        <p>
-          Whether you need an <strong>IT operations specialist, a fractional IT lead, or someone to help your team adopt AI tooling responsibly</strong>, I bring real enterprise discipline to every project.
-        </p>
-        <a href="#contact" class="btn-primary" style="display:inline-block; margin-top:1rem;">Let's Talk</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <div id="skills">
-    <div class="inner">
-      <div class="section-label reveal">What I Know</div>
-      <h2 class="section-title reveal">My <span class="grad">Technical Arsenal</span></h2>
-      <div class="skills-grid">
-        <div class="skill-card reveal">
-          <div class="skill-icon">🧠</div>
-          <h3>AI & ML (Graduate Coursework)</h3>
-          <div class="skill-tags">
-            <span class="tag">Python (foundational)</span>
-            <span class="tag">TensorFlow / Keras</span>
-            <span class="tag">Scikit-Learn</span>
-            <span class="tag">XGBoost</span>
-            <span class="tag">RAG (coursework exposure)</span>
-            <span class="tag">ROS2 / Gazebo</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <div class="skill-icon">☁️</div>
-          <h3>Cloud & Identity</h3>
-          <div class="skill-tags">
-            <span class="tag">Microsoft 365</span>
-            <span class="tag">Azure Active Directory</span>
-            <span class="tag">Google Workspace</span>
-            <span class="tag">AWS (SageMaker, EC2, S3)</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <div class="skill-icon">⚡</div>
-          <h3>Automation & Scripting</h3>
-          <div class="skill-tags">
-            <span class="tag">PowerShell</span>
-            <span class="tag">Bash (basic)</span>
-            <span class="tag">SCCM</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <div class="skill-icon">🌐</div>
-          <h3>Networking & Security</h3>
-          <div class="skill-tags">
-            <span class="tag">Cloudflare</span>
-            <span class="tag">SonicWall</span>
-            <span class="tag">OPNsense</span>
-            <span class="tag">VLAN / DNS / SSL/TLS</span>
-            <span class="tag">VoIP</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <div class="skill-icon">📊</div>
-          <h3>IT Operations & Support</h3>
-          <div class="skill-tags">
-            <span class="tag">Tier-1 Triage & Escalation</span>
-            <span class="tag">Autotask</span>
-            <span class="tag">ConnectWise Manage</span>
-            <span class="tag">IT Glue</span>
-            <span class="tag">Client Onboarding</span>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <div class="skill-icon">🛠️</div>
-          <h3>Development Tools</h3>
-          <div class="skill-tags">
-            <span class="tag">Git</span>
-            <span class="tag">VS Code</span>
-            <span class="tag">Jupyter</span>
-            <span class="tag">Docker</span>
-            <span class="tag">Windows 11</span>
-            <span class="tag">macOS</span>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="section-label reveal">What I've Built</div>
-    <h2 class="section-title reveal">Featured <span class="grad">Projects</span></h2>
-    <div class="projects-grid">
-      <div class="project-card reveal">
-        <div class="project-num">01</div>
-        <h3>DeepQuad — Sensor Fusion for Distance-Aware Navigation (Capstone)</h3>
-        <p>4-person capstone team (Humber AI/ML Graduate Certificate, sponsored by Kavares Inc.) building an obstacle-avoidance system for a simulated Ackermann-steered ground vehicle over a 10-week scope. Designed an early rule-based obstacle-avoidance node using AI-assisted development, debugged the ROS2/Gazebo simulation environment, built the manual teleop control node, and ran the live data-collection session used for the team's model training. Authored the team's final technical report, including honest documentation of the model's evaluation limitations.</p>
-        <div class="skill-tags">
-          <span class="tag">ROS2 Humble</span>
-          <span class="tag">Gazebo Classic 11</span>
-          <span class="tag">Python</span>
-          <span class="tag">Simulation</span>
-          <span class="tag">Team Capstone</span>
-        </div>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-num">02</div>
-        <h3>News Article Classification — End-to-End NLP Pipeline</h3>
-        <p>Built a full end-to-end text classification system on 120,000+ real news articles (AG News dataset). Trained two models: a TF-IDF + Logistic Regression baseline and a Deep Neural Network using TensorFlow/Keras — comparing both on accuracy, precision, recall, and F1-score across 4 categories: World, Sports, Business, and Science/Technology.</p>
-        <div class="skill-tags">
-          <span class="tag">Python</span>
-          <span class="tag">TensorFlow / Keras</span>
-          <span class="tag">Scikit-Learn</span>
-          <span class="tag">TF-IDF</span>
-          <span class="tag">NLP</span>
-          <span class="tag">Deep Neural Network</span>
-          <span class="tag">120K samples</span>
-        </div>
-        <a href="https://github.com/brunosmith27/news-article-classification" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;margin-top:1.2rem;color:var(--cyan);font-size:0.85rem;font-weight:600;text-decoration:none;">🐙 View on GitHub →</a>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-num">03</div>
-        <h3>Indian Startup Funding — Data Analysis & Business Insights</h3>
-        <p>Analyzed 3,044 real startup funding records to answer 6 business questions. Built a full data cleaning pipeline handling Indian-style currency formatting, inconsistent city names, and messy funding types. Uncovered that Bangalore attracted ~$18B in funding, the median startup raises only $1.7M, and Sequoia Capital leads all investors. Delivered findings through dual-chart visualizations per question.</p>
-        <div class="skill-tags">
-          <span class="tag">Python</span>
-          <span class="tag">Pandas</span>
-          <span class="tag">NumPy</span>
-          <span class="tag">Matplotlib</span>
-          <span class="tag">Seaborn</span>
-          <span class="tag">Data Cleaning</span>
-          <span class="tag">EDA</span>
-        </div>
-        <a href="https://github.com/brunosmith27/startup-funding-analysis" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;margin-top:1.2rem;color:var(--cyan);font-size:0.85rem;font-weight:600;text-decoration:none;">🐙 View on GitHub →</a>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-num">04</div>
-        <h3>Bank Deposit Prediction — Full ML Pipeline on AWS SageMaker</h3>
-        <p>Built and deployed a complete production-style ML pipeline on AWS. Loaded 11,162 bank customer records from S3, preprocessed with one-hot encoding (17 → 52 features), trained XGBoost on AWS compute, ran Bayesian hyperparameter tuning across 6 automated jobs, deployed a live real-time inference endpoint, and achieved 73.25% accuracy on 1,675 test samples. Endpoint properly deleted post-inference to manage cloud costs.</p>
-        <div class="skill-tags">
-          <span class="tag">AWS SageMaker</span>
-          <span class="tag">XGBoost</span>
-          <span class="tag">S3</span>
-          <span class="tag">boto3</span>
-          <span class="tag">Bayesian Tuning</span>
-          <span class="tag">Python</span>
-          <span class="tag">Cloud Deployment</span>
-        </div>
-        <a href="https://github.com/brunosmith27/bank-deposit-prediction-sagemaker" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;margin-top:1.2rem;color:var(--cyan);font-size:0.85rem;font-weight:600;text-decoration:none;">🐙 View on GitHub →</a>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-num">05</div>
-        <h3>Security Access Risk Prediction — DNN vs Random Forest</h3>
-        <p>Built two competing models to predict user access risk scores from cybersecurity signals (failed logins, access time deviation, location anomalies). DNN architecture (128→64→32→1) outperformed Random Forest on all metrics: MAE 4.43 vs 5.66, MAPE 11.6% vs 13.9%. Critically noted that despite lower accuracy, Random Forest may be preferable in production security systems for audit explainability — a trade-off that matters in regulated environments.</p>
-        <div class="skill-tags">
-          <span class="tag">TensorFlow / Keras</span>
-          <span class="tag">Deep Learning</span>
-          <span class="tag">Random Forest</span>
-          <span class="tag">Cybersecurity</span>
-          <span class="tag">Python</span>
-          <span class="tag">MinMaxScaler</span>
-          <span class="tag">Model Comparison</span>
-        </div>
-        <a href="https://github.com/brunosmith27/security-access-risk-prediction" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;margin-top:1.2rem;color:var(--cyan);font-size:0.85rem;font-weight:600;text-decoration:none;">🐙 View on GitHub →</a>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-num">06</div>
-        <h3>World Happiness Score Prediction — 156 Countries</h3>
-        <p>Analyzed the 2019 World Happiness Report across 156 countries to identify what drives national happiness. Built a Multiple Linear Regression model using 6 socioeconomic indicators. Achieved R²=0.60, explaining 60% of happiness score variance. Key finding: GDP, Social Support, and Healthy Life Expectancy are the strongest predictors (correlation >0.78), while Generosity showed the weakest link (0.08).</p>
-        <div class="skill-tags">
-          <span class="tag">Python</span>
-          <span class="tag">Linear Regression</span>
-          <span class="tag">Pandas</span>
-          <span class="tag">Seaborn</span>
-          <span class="tag">Correlation Analysis</span>
-          <span class="tag">156 Countries</span>
-          <span class="tag">R²=0.60</span>
-        </div>
-        <a href="https://github.com/brunosmith27/world-happiness-analysis" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;margin-top:1.2rem;color:var(--cyan);font-size:0.85rem;font-weight:600;text-decoration:none;">🐙 View on GitHub →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <div id="services">
-    <div class="inner">
-      <div class="section-label reveal">How I Can Help</div>
-      <h2 class="section-title reveal">Services & <span class="grad">Consulting</span></h2>
-      <p class="reveal" style="color:var(--cyan);font-size:0.95rem;font-weight:500;margin-bottom:2rem;padding:1rem 1.5rem;background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.25);border-radius:12px;">
-        💼 Actively exploring full-time remote opportunities alongside consulting — open to the right role.
-      </p>
-      <div class="services-grid">
-        <div class="service-card reveal">
-          <div class="service-emoji">🤖</div>
-          <h3>AI & Automation Consulting</h3>
-          <p>I help businesses automate repetitive workflows, integrate AI tools, and reduce operational costs using PowerShell, Python, and Azure automation.</p>
-          <ul class="service-list">
-            <li>Workflow audit & automation roadmap</li>
-            <li>Python scripting & ML integration</li>
-            <li>Azure AI Services setup</li>
-            <li>ROI-focused delivery</li>
-          </ul>
-        </div>
-        <div class="service-card featured reveal">
-          <div class="service-emoji">🚀</div>
-          <h3>Fractional IT Lead</h3>
-          <p>Don't need a full-time IT director? Get senior-level IT strategy, vendor management, and team leadership on a part-time basis — enterprise quality without the enterprise price tag.</p>
-          <ul class="service-list">
-            <li>IT strategy & roadmap planning</li>
-            <li>Cloud infrastructure management</li>
-            <li>Security & compliance oversight</li>
-            <li>Team mentoring & documentation</li>
-          </ul>
-        </div>
-        <div class="service-card reveal">
-          <div class="service-emoji">🔒</div>
-          <h3>IT Setup & Security Audit</h3>
-          <p>Is your team working remotely? I'll audit your infrastructure, harden your security posture, set up VPNs, configure Azure AD, and ensure you're protected — one-time project.</p>
-          <ul class="service-list">
-            <li>Security audit & vulnerability report</li>
-            <li>VPN & remote access setup</li>
-            <li>Azure AD & Office 365 hardening</li>
-            <li>Staff training & runbook delivery</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="section-label reveal">Get In Touch</div>
-    <h2 class="section-title reveal">Let's <span class="grad">Work Together</span></h2>
-    <div class="contact-wrapper">
-      <div class="contact-info reveal">
-        <h3>Open to opportunities & projects</h3>
-        <p>Whether you're a hiring manager looking for an IT operations or technical support specialist, or a business that needs a fractional IT lead — I want to hear from you. Open to remote roles worldwide, hybrid/onsite roles in Ontario, Canada, or Bangalore, India. Canadian Permanent Resident (no sponsorship required) and eligible to work in India.</p>
-        <div class="contact-links">
-          <a href="mailto:brunosmith2799@gmail.com" class="contact-link">
-            <span class="contact-link-icon">📧</span>
-            <span>brunosmith2799@gmail.com</span>
-          </a>
-          <a href="tel:2262899343" class="contact-link">
-            <span class="contact-link-icon">📞</span>
-            <span>226-289-9343</span>
-          </a>
-          <a href="https://linkedin.com/in/brunosmith27" target="_blank" class="contact-link">
-            <span class="contact-link-icon">💼</span>
-            <span>linkedin.com/in/brunosmith27</span>
-          </a>
-          <a href="https://github.com/brunosmith27" target="_blank" class="contact-link">
-            <span class="contact-link-icon">🐙</span>
-            <span>github.com/brunosmith27</span>
-          </a>
-        </div>
-      </div>
-      <form class="contact-form reveal" onsubmit="handleSubmit(event)">
-        <div class="form-group">
-          <label>YOUR NAME</label>
-          <input type="text" placeholder="Jane Smith" required />
-        </div>
-        <div class="form-group">
-          <label>EMAIL ADDRESS</label>
-          <input type="email" placeholder="jane@company.com" required />
-        </div>
-        <div class="form-group">
-          <label>I'M INTERESTED IN</label>
-          <select>
-            <option>Hiring Bruno (Full-Time)</option>
-            <option>AI & Automation Consulting</option>
-            <option>Fractional IT Lead</option>
-            <option>IT Setup & Security Audit</option>
-            <option>Something Else</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>MESSAGE</label>
-          <textarea placeholder="Tell me about your project or opportunity..." required></textarea>
-        </div>
-        <button type="submit" class="btn-submit">Send Message →</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-logo">Bruno Smith</div>
-    <p>© 2026 Bruno Smith · Open to Canada & India · Remote Worldwide</p>
-    <div class="footer-socials">
-      <a href="https://linkedin.com/in/brunosmith27" target="_blank" class="social-btn">💼</a>
-      <a href="https://github.com/brunosmith27" target="_blank" class="social-btn">🐙</a>
-      <a href="mailto:brunosmith2799@gmail.com" class="social-btn">📧</a>
-    </div>
-  </footer>
-
-  <script>
-    /* ── PARTICLES ── */
-    const canvas = document.getElementById('particles-canvas');
-    const ctx = canvas.getContext('2d');
-    let W, H, particles = [];
-
-    function resize() {
-      W = canvas.width = window.innerWidth;
-      H = canvas.height = window.innerHeight;
-    }
-
-    function createParticles() {
-      particles = [];
-      const count = Math.floor((W * H) / 12000);
-      for (let i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          r: Math.random() * 2 + 0.5,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: (Math.random() - 0.5) * 0.4,
-          color: Math.random() > 0.5 ? '#7c3aed' : '#06b6d4',
-          opacity: Math.random() * 0.6 + 0.2
-        });
-      }
-    }
-
-    function drawParticles() {
-      ctx.clearRect(0, 0, W, H);
-      particles.forEach(p => {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0) p.x = W;
-        if (p.x > W) p.x = 0;
-        if (p.y < 0) p.y = H;
-        if (p.y > H) p.y = 0;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.color + Math.floor(p.opacity * 255).toString(16).padStart(2, '0');
-        ctx.fill();
-      });
-
-      /* connect nearby particles */
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(124,58,237,${0.15 * (1 - dist / 120)})`;
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(drawParticles);
-    }
-
-    window.addEventListener('resize', () => { resize(); createParticles(); });
-    resize(); createParticles(); drawParticles();
-
-    /* ── TYPING EFFECT ── */
-    const phrases = [
-      'IT Operations Professional',
-      'Enterprise Technical Support',
-      'Azure & M365 Administrator',
-      'Automation & Scripting Specialist',
-      'AI-Enabled IT Operations',
-    ];
-    let pi = 0, ci = 0, deleting = false;
-    const typedEl = document.getElementById('typed-text');
-
-    function type() {
-      const phrase = phrases[pi];
-      if (deleting) {
-        typedEl.textContent = phrase.substring(0, ci--);
-        if (ci < 0) { deleting = false; pi = (pi + 1) % phrases.length; setTimeout(type, 500); return; }
-        setTimeout(type, 50);
-      } else {
-        typedEl.textContent = phrase.substring(0, ci++);
-        if (ci > phrase.length) { deleting = true; setTimeout(type, 1800); return; }
-        setTimeout(type, 80);
-      }
-    }
-    setTimeout(type, 1000);
-
-    /* ── SCROLL REVEAL ── */
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    /* ── FORM SUBMIT ── */
-    function handleSubmit(e) {
-      e.preventDefault();
-      const btn = e.target.querySelector('.btn-submit');
-      btn.textContent = 'Message Sent! ✓';
-      btn.style.background = 'linear-gradient(135deg, #10b981, #06b6d4)';
-      setTimeout(() => {
-        btn.textContent = 'Send Message →';
-        btn.style.background = '';
-        e.target.reset();
-      }, 3000);
-    }
-
-    /* ── SMOOTH NAV ── */
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        e.preventDefault();
-        const target = document.querySelector(a.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-  </script>
+</section>
+<footer><div class="wrap"><span>© 2026 Bruno Smith Sagayam</span><span>London, Ontario · Bangalore · Remote</span></div></footer>
 </body>
 </html>
